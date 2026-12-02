@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   GovInsight AI — Global Styles
+   ================================ */
+
+:root {
+  --navy-950: #0A1628;
+  --navy-900: #102A43;
+  --navy-800: #243B53;
+  --navy-700: #334E68;
+  --royal-600: #1E3A5F;
+  --royal-500: #3D79F2;
+  --saffron: #FF9933;
+  --indian-green: #138808;
+  --risk-low: #10B981;
+  --risk-medium: #F59E0B;
+  --risk-high: #EF4444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #E2E8F0;
+  background: #0A1628;
+}
+
+/* ================================
+   Scrollbar
+   ================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A1628;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334E68;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #486581;
+}
+
+/* ================================
+   Glass Cards
+   ================================ */
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl shadow-glass;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-white/10 hover:border-white/20 hover:shadow-glass-lg hover:-translate-y-1;
+  }
+
+  .glass-card-dark {
+    @apply bg-navy-900/80 backdrop-blur-md border border-white/5 rounded-xl;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-royal-500 to-blue-600 text-white font-semibold rounded-lg 
+           hover:from-blue-600 hover:to-royal-500 transition-all duration-300 shadow-lg hover:shadow-glow-blue
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white/10 backdrop-blur-sm text-white font-semibold rounded-lg border border-white/20
+           hover:bg-white/20 hover:border-white/30 transition-all duration-300
+           active:scale-95;
+  }
+
+  .btn-saffron {
+    @apply px-6 py-3 bg-gradient-to-r from-saffron-500 to-orange-500 text-white font-semibold rounded-lg
+           hover:from-orange-500 hover:to-saffron-500 transition-all duration-300 shadow-lg hover:shadow-glow-saffron
+           active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg text-white
+           placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-royal-500/50 focus:border-royal-500/50
+           transition-all duration-200;
+  }
+
+  /* Light Dashboard Layout overrides for maximum contrast & crisp readability */
+  .bg-slate-50 .glass-card {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+    color: #1e293b !important;
+  }
+
+  .bg-slate-50 .glass-card-hover {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
+    color: #1e293b !important;
+  }
+
+  .bg-slate-50 .glass-card-hover:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .bg-slate-50 .btn-secondary {
+    background-color: #ffffff !important;
+    color: #334155 !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .bg-slate-50 .btn-secondary:hover {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .bg-slate-50 .input-field {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .bg-slate-50 h1.text-white,
+  .bg-slate-50 h2.text-white,
+  .bg-slate-50 h3.text-white,
+  .bg-slate-50 h4.text-white,
+  .bg-slate-50 p.text-white,
+  .bg-slate-50 span.text-white {
+    color: #0f172a !important;
+  }
+
+  .bg-slate-50 p.text-gray-400,
+  .bg-slate-50 span.text-gray-400,
+  .bg-slate-50 div.text-gray-400 {
+    color: #64748b !important;
+  }
+
+  .bg-slate-50 h1.text-gray-300,
+  .bg-slate-50 h2.text-gray-300,
+  .bg-slate-50 h3.text-gray-300,
+  .bg-slate-50 h4.text-gray-300,
+  .bg-slate-50 p.text-gray-300,
+  .bg-slate-50 span.text-gray-300,
+  .bg-slate-50 div.text-gray-300,
+  .bg-slate-50 label,
+  .bg-slate-50 label.text-gray-300,
+  .bg-slate-50 label.text-gray-400 {
+    color: #334155 !important;
+    font-weight: 700 !important;
+  }
+
+  .bg-slate-50 input,
+  .bg-slate-50 textarea {
+    color: #0f172a !important;
+  }
+
+  :where(.bg-slate-50) select {
+    padding-left: 0.75rem;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+
+  .bg-slate-50 select {
+    color: #0f172a !important;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 15px center !important;
+    background-size: 13px 13px !important;
+    padding-right: 2.5rem !important;
+  }
+
+  .bg-slate-50 select option {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    padding: 8px 14px !important;
+  }
+
+  .bg-slate-50 input::placeholder,
+  .bg-slate-50 textarea::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  .bg-slate-50 td.text-white,
+  .bg-slate-50 th.text-white,
+  .bg-slate-50 td.text-gray-200 {
+    color: #0f172a !important;
+  }
+
+  .bg-slate-50 h4.text-gray-400,
+  .bg-slate-50 th.text-gray-400,
+  .bg-slate-50 tbody.text-gray-300,
+  .bg-slate-50 td.text-gray-300,
+  .bg-slate-50 td.text-gray-400,
+  .bg-slate-50 li.text-gray-300,
+  .bg-slate-50 ul.text-gray-300 {
+    color: #334155 !important;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-gray-300 max-w-3xl;
+  }
+
+  .badge-low {
+    @apply px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full text-xs font-semibold border border-emerald-500/30;
+  }
+
+  .badge-medium {
+    @apply px-3 py-1 bg-amber-500/20 text-amber-400 rounded-full text-xs font-semibold border border-amber-500/30;
+  }
+
+  .badge-high {
+    @apply px-3 py-1 bg-red-500/20 text-red-400 rounded-full text-xs font-semibold border border-red-500/30;
+  }
+
+  .stat-card {
+    @apply glass-card p-6 text-center;
+  }
+
+  .tricolor-bar {
+    @apply h-1 w-full bg-gradient-to-r from-saffron-500 via-white to-indian-green;
+  }
+}
+
+/* ================================
+   Leaflet Map Overrides
+   ================================ */
+.leaflet-container {
+  background: #102A43 !important;
+  border-radius: 12px;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(16, 42, 67, 0.95) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #E2E8F0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(16, 42, 67, 0.95) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #94A3B8 !important;
+}
+
+/* ================================
+   Ashoka Chakra Animation
+   ================================ */
+@keyframes chakra-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.chakra-spin {
+  animation: chakra-spin 20s linear infinite;
+}
+
+/* ================================
+   Gradient Text
+   ================================ */
+.gradient-text {
+  background: linear-gradient(135deg, #3D79F2, #60A5FA, #FF9933);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-saffron {
+  background: linear-gradient(135deg, #FF9933, #FFB366);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ================================
+   Page Transition
+   ================================ */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.4s ease-out;
+}

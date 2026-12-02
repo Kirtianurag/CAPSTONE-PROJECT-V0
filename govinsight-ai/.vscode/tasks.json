@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🚀 Start All Services",
+      "dependsOn": [
+        "1. AI Service (Port 8000)",
+        "2. Backend API (Port 5001)",
+        "3. Frontend (Port 5173)"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "1. AI Service (Port 8000)",
+      "type": "shell",
+      "command": "cd ai-service && .\\venv\\Scripts\\activate && python main.py",
+      "problemMatcher": [],
+      "presentation": {
+        "group": "govinsight",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "2. Backend API (Port 5001)",
+      "type": "shell",
+      "command": "cd backend && npm run dev",
+      "problemMatcher": [],
+      "presentation": {
+        "group": "govinsight",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "3. Frontend (Port 5173)",
+      "type": "shell",
+      "command": "cd frontend && npm run dev",
+      "problemMatcher": [],
+      "presentation": {
+        "group": "govinsight",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    }
+  ]
+}
+

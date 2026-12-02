@@ -1,0 +1,54 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: govinsight-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  ai-service:
+    build:
+      context: ./ai-service
+    container_name: govinsight-ai-service
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: govinsight-backend
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+      - ai-service
+    environment:
+      PORT: 5001
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongodb:27017/govinsight
+      AI_SERVICE_URL: http://ai-service:8000
+      JWT_SECRET: change_this_jwt_secret_in_production
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      ALLOW_PUBLIC_ROLE_SELECTION: "false"
+    ports:
+      - "5001:5001"
+    volumes:
+      - backend_uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5001/api
+    container_name: govinsight-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo_data:
+  backend_uploads:

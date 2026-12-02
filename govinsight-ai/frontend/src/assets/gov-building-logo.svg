@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Roof gable / pediment -->
+  <path d="M16 42 L50 16 L84 42" stroke="#223E8C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Upper horizontal beam -->
+  <rect x="19" y="49" width="62" height="6.5" rx="2" fill="#223E8C" />
+  <!-- 5 Columns / Pillars -->
+  <rect x="22" y="57.5" width="6.5" height="17.5" rx="1.2" fill="#223E8C" />
+  <rect x="36" y="57.5" width="6.5" height="17.5" rx="1.2" fill="#223E8C" />
+  <rect x="50" y="57.5" width="6.5" height="17.5" rx="1.2" fill="#223E8C" />
+  <rect x="64" y="57.5" width="6.5" height="17.5" rx="1.2" fill="#223E8C" />
+  <rect x="78" y="57.5" width="6.5" height="17.5" rx="1.2" fill="#223E8C" />
+  <!-- Base foundation beam -->
+  <rect x="18" y="77" width="64" height="7.5" rx="2" fill="#223E8C" />
+</svg>
+

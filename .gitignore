@@ -1,0 +1,37 @@
+# Node & Python dependencies
+node_modules/
+venv/
+.venv/
+**/venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Build outputs
+dist/
+dist-ssr/
+.vite/
+
+# Environment secrets (keep .env.example files tracked)
+.env
+*.env.local
+govinsight-ai/backend/.env
+govinsight-ai/frontend/.env
+govinsight-ai/ai-service/.env
+
+# Runtime user uploads & locally trained ML binaries
+govinsight-ai/backend/uploads/
+govinsight-ai/ai-service/models/*.pkl
+
+# Unused 410 MB raw third-party map repository (converted JSONs in public/ and maps/*.json remain tracked)
+govinsight-ai/frontend/src/assets/maps/datameet_repo/
+
+# Logs & OS artifacts
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db
+*.sw?
